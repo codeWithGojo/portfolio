@@ -64,7 +64,7 @@ export function Card({ project: p, featured = false }: { project: Project; featu
 
   return (
     <article className="world-project" id={p.id}>
-      <a ref={imageLink} href={`/work/${p.id}`} className={imageClassName}>
+      <a ref={imageLink} href={`/work/${p.id}`} className={imageClassName} data-tilt>
         {p.image ? (
           <>
             <span className="project-preview-label" aria-hidden="true">

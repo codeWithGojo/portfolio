@@ -2,6 +2,7 @@ import ResponsiveImage from "../components/ResponsiveImage";
 import { projects } from "../projects";
 import DeferredIntro from "../components/DeferredIntro";
 import { Button, Card, CTA } from "../components/Shared";
+import { HowIWork, NowPanel } from "../components/Craft";
 export default function Home() {
   const afri = projects.find((p) => p.id === "afri-index")!;
   const wedding = projects.find((p) => p.id === "wedding")!;
@@ -89,6 +90,7 @@ export default function Home() {
           Explore the project library
         </Button>
       </section>
+      <NowPanel />
       <section className="world-band">
         <div className="world-shell">
           <p className="world-label">02 / What I do</p>
@@ -120,6 +122,7 @@ export default function Home() {
           <a href="/services" className="world-text-link">Explore all services ↗</a>
         </div>
       </section>
+      <div className="world-shell"><HowIWork /></div>
       <CTA />
     </>
   );

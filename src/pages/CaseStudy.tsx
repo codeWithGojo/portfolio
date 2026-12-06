@@ -1,11 +1,13 @@
 import ResponsiveImage from "../components/ResponsiveImage";
 import { projectKind, type Project } from "../projects";
-import { Button, Heading, CTA, shortName } from "../components/Shared";
+import { Button, Heading, shortName } from "../components/Shared";
+import { MediaBoard, ProjectCTA } from "../components/Craft";
 export default function CaseStudy({ project: p }: { project: Project }) {
   const afri = p.id === "afri-index";
   const wedding = p.id === "wedding";
   const relatedService = p.id === "cantica" ? "ecommerce-development" : ["wedding", "dev-boyz"].includes(p.id) ? "website-development" : ["expenseai", "nairascope"].includes(p.id) ? "erp-inventory" : ["afri-index", "terrascope", "predictarena"].includes(p.id) ? "custom-software" : undefined;
   return (
+    <>
     <article
       className={`world-shell case-study ${wedding ? "wedding-case" : ""}`}
     >
@@ -25,7 +27,7 @@ export default function CaseStudy({ project: p }: { project: Project }) {
       </a>
       {relatedService && <a href={`/services/${relatedService}`} className="world-text-link">Related service: {relatedService.replaceAll("-", " ")} ↗</a>}
       </div>
-      {p.image && (
+      {p.image && (p.imageWidth ?? 1000) >= 800 && (
         <figure className="case-hero">
           <a
             href={p.image}
@@ -133,6 +135,7 @@ export default function CaseStudy({ project: p }: { project: Project }) {
           {p.previewNote && <p className="world-note">{p.previewNote}</p>}
         </div>
       </section>
+      <MediaBoard project={p} />
       {afri && (
         <section className="world-section">
           <h2>A project that keeps evolving.</h2>
@@ -190,7 +193,8 @@ export default function CaseStudy({ project: p }: { project: Project }) {
           </div>
         </section>
       )}
-      <CTA />
     </article>
+    <ProjectCTA project={p} />
+    </>
   );
 }

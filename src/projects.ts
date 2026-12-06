@@ -5,7 +5,26 @@ export type Project = {
   image?: string; imageCaption?: string; imageWidth?: number; imageHeight?: number;
   previewNote?: string; role: string; summary?: string;
   companion?: { title: string; description: string; href: string; github: string; image?: string };
+  media?: ProjectMedia[];
 };
+
+export type ProjectMedia =
+  | { kind: "image"; src: string; width: number; height: number; alt: string; caption: string }
+  | { kind: "video"; src: string; poster: string; width: number; height: number; alt: string; caption: string };
+
+/** A next step that matches what the visitor just read, instead of one generic sign-off. */
+export type ProjectCTA = { label: string; title: string; copy: string; action: string; href: string };
+const quote = (service: string) => `/contact?service=${service}`;
+export function projectCTA(project: Project): ProjectCTA {
+  switch (project.id) {
+    case "wedding": return { label: "Planning an event?", title: "Need an invitation guests will actually use?", copy: "Event websites start with a landing page from ₦150,000: details, story, directions and an Add to Calendar button.", action: "Plan my event website", href: quote("website-development") };
+    case "dev-boyz": return { label: "Running a small team or studio?", title: "Want a site that sends people to the right next step?", copy: "Company websites with services, team profiles and an enquiry flow, quoted to your scope.", action: "Discuss a company website", href: quote("website-development") };
+    case "cantica": return { label: "Launching a brand?", title: "Need a storefront before you need a warehouse?", copy: "Product discovery, brand direction and a clear path to checkout for a small label.", action: "Discuss an online shop", href: quote("ecommerce-development") };
+    case "expenseai": case "nairascope": return { label: "Tracking money or stock?", title: "Need a dashboard your team will open every day?", copy: "Naira-first dashboards, budgets and internal tools, built around how your business already works.", action: "Discuss a business dashboard", href: quote("erp-inventory") };
+    case "firesafe": case "squadhub": return { label: "Connecting devices or teams?", title: "Need hardware, an API and an app to agree?", copy: "End-to-end systems from sensor or form to database to phone notification.", action: "Discuss a connected system", href: quote("custom-software") };
+    default: return { label: "Have data worth showing?", title: "Want a tool that explains its numbers?", copy: "Data products, trackers and web apps where every figure has a source and a reason.", action: "Discuss a custom web app", href: quote("custom-software") };
+  }
+}
 
 export function projectKind(project: Project) {
   switch (project.id) {
@@ -20,8 +39,8 @@ export function projectKind(project: Project) {
 export const projects: Project[] = [
   {
     id: "wedding",
-    image: "/previews/wedding-2026-11-09.jpg",
-    imageCaption: "Wedding welcome page · Captured 9 November 2026",
+    image: "/previews/wedding-2026-12-06.jpg",
+    imageCaption: "Wedding welcome page · Captured 6 December 2026",
     imageWidth: 1348, imageHeight: 926,
     title: "#BlessingFoundHerBlessing — Wedding Website",
     tags: ["Event website", "Design & development"],
@@ -38,8 +57,8 @@ export const projects: Project[] = [
   },
   {
     id: "dev-boyz",
-    image: "/previews/dev-boyz-2026-11-09.jpg",
-    imageCaption: "Dev Boyz company website · Captured 9 November 2026",
+    image: "/previews/dev-boyz-2026-12-06.jpg",
+    imageCaption: "Dev Boyz company website · Captured 6 December 2026",
     imageWidth: 1348, imageHeight: 926,
     title: "Dev Boyz — Company & Project Library",
     tags: ["Team project", "Company website", "Catalogue"],
@@ -85,14 +104,23 @@ export const projects: Project[] = [
     outcome: "Built, demonstrated, and successfully defended from circuit to cloud to mobile.",
     tech: ["ESP32", "MQ-2", "DHT11", "Flask", "Supabase", "React Native", "Expo Push"],
     links: [],
-    previewNote: "Hardware + mobile project. The supplied source includes firmware, a Flask API and four Expo screens; a running device screenshot is not yet available.",
+    image: "/media/firesafe/firesafe-unit.jpg",
+    imageCaption: "The FireSafe unit powered on · Team photo",
+    imageWidth: 265, imageHeight: 205,
+    media: [
+      { kind: "video", src: "/media/firesafe/firesafe-defence.mp4", poster: "/media/firesafe/firesafe-defence-poster.jpg", width: 360, height: 642, alt: "Favour in a navy blazer and project ID card holding up the FireSafe unit on defence day", caption: "Defence day. Showing the finished unit before the presentation." },
+      { kind: "image", src: "/media/firesafe/firesafe-unit.jpg", width: 265, height: 205, alt: "The FireSafe board with LCD, fan, LEDs and wiring powered on", caption: "The FireSafe unit" },
+      { kind: "image", src: "/media/firesafe/firesafe-gas-test.jpg", width: 156, height: 184, alt: "A teammate testing the gas sensor inside the finished enclosure", caption: "Testing the gas sensor" },
+      { kind: "image", src: "/media/firesafe/firesafe-esp32.jpg", width: 147, height: 206, alt: "The ESP32 soldered onto stripboard with its red power light on", caption: "The ESP32 at its heart" },
+    ],
+    previewNote: "Hardware + mobile project. The supplied source includes firmware, a Flask API and four Expo screens. Build photos are shared from the team's own project page.",
   },
   {
     id: "expenseai",
     role: "Finance dashboard, budgeting flows and transaction reporting",
     summary: "A Naira-first business workspace for recording income, reviewing expenses and planning monthly budgets.",
-    image: "/previews/expense-2026-11-09.jpg",
-    imageCaption: "Business overview · Empty workspace · Captured 9 November 2026",
+    image: "/previews/expense-2026-12-06.jpg",
+    imageCaption: "Business overview · Empty workspace · Captured 6 December 2026",
     imageWidth: 1348, imageHeight: 926,
     title: "ExpenseAI — Business Finance Dashboard",
     tags: ["Business tools", "Finance", "Data interfaces"],
@@ -111,8 +139,8 @@ export const projects: Project[] = [
   {
     id: "cantica",
     role: "Storefront design and frontend product discovery",
-    image: "/previews/cantica-2026-11-09.jpg",
-    imageCaption: "Fashion storefront · Captured 9 November 2026",
+    image: "/previews/cantica-2026-12-06.jpg",
+    imageCaption: "Fashion storefront · Captured 6 December 2026",
     imageWidth: 1348, imageHeight: 926,
     title: "Cantica — Fashion Storefront",
     tags: ["Frontend", "UI/UX"],
@@ -131,8 +159,8 @@ export const projects: Project[] = [
   {
     id: "predictarena",
     role: "Football prediction interface and model explanations",
-    image: "/previews/predictarena-2026-11-09.jpg",
-    imageCaption: "Match centre · Empty fixture view · Captured 9 November 2026",
+    image: "/previews/predictarena-2026-12-06.jpg",
+    imageCaption: "Match centre · Captured 6 December 2026",
     imageWidth: 1348, imageHeight: 926,
     title: "PredictArena — Sports Prediction Platform",
     tags: ["Next.js", "Sports Analytics", "Prediction Models"],
@@ -149,8 +177,8 @@ export const projects: Project[] = [
     id: "afri-index",
     role: "Product design, frontend development & editorial data",
     summary: "A sourced Afrobeats index that makes its rankings, artist records and methodology open to inspection.",
-    image: "/previews/afri-2026-11-09.jpg",
-    imageCaption: "Afri Index homepage and Current 50 · Captured 9 November 2026",
+    image: "/previews/afri-2026-12-06.jpg",
+    imageCaption: "Afri Index homepage and Current 50 · Captured 6 December 2026",
     imageWidth: 1348, imageHeight: 926,
     title: "AFR/INDEX — The Living Afrobeats Index",
     tags: ["Editorial Data", "Music Analytics", "Frontend"],
@@ -169,9 +197,9 @@ export const projects: Project[] = [
   {
     id: "afri-studio",
     role: "Graphics editor for sharing Afri Index rankings and stories",
-    image: "/previews/generator-2026-11-09.jpg",
-    imageCaption: "Social graphics editor · Captured 9 November 2026",
-    imageWidth: 1363, imageHeight: 936,
+    image: "/previews/generator-2026-12-06.jpg",
+    imageCaption: "Social graphics editor · Captured 6 December 2026",
+    imageWidth: 1348, imageHeight: 926,
     title: "Afri Index Flier Studio — Social Graphics Tool",
     tags: ["Creative Tool", "Afrobeats", "Frontend"],
     status: "Live tool",
@@ -190,8 +218,8 @@ export const projects: Project[] = [
     id: "terrascope",
     role: "Product design, frontend development & structured content",
     summary: "An interactive world atlas with country comparisons, travel guides and a practical itinerary planner.",
-    image: "/previews/terra-2026-11-09.jpg",
-    imageCaption: "Country discovery and interactive atlas · Captured 9 November 2026",
+    image: "/previews/terra-2026-12-06.jpg",
+    imageCaption: "Country discovery and interactive atlas · Captured 6 December 2026",
     imageWidth: 1348, imageHeight: 926,
     title: "TerraScope — Living World Encyclopedia",
     tags: ["Next.js", "Interactive Data", "Editorial Research"],
@@ -210,8 +238,8 @@ export const projects: Project[] = [
   {
     id: "nairascope",
     role: "Market research interface and explainable screening signals",
-    image: "/previews/naira-2026-11-09.jpg",
-    imageCaption: "Market intelligence dashboard · Captured 9 November 2026",
+    image: "/previews/naira-2026-12-06.jpg",
+    imageCaption: "Market intelligence dashboard · Captured 6 December 2026",
     imageWidth: 1348, imageHeight: 926,
     title: "NairaScope — Nigerian Markets & Stock Signals",
     tags: ["Markets", "NGX + Crypto", "Explainable Signals"],
@@ -227,9 +255,9 @@ export const projects: Project[] = [
   {
     id: "fpl",
     role: "Squad planning and transfer decision tools",
-    image: "/previews/fpl-2026-11-09.jpg",
-    imageCaption: "Squad planning workspace · Public start screen · Captured 9 November 2026",
-    imageWidth: 1363, imageHeight: 936,
+    image: "/previews/fpl-2026-12-06.jpg",
+    imageCaption: "Squad planning workspace · Public start screen · Captured 6 December 2026",
+    imageWidth: 1348, imageHeight: 926,
     title: "FPL — Squad Command Centre",
     tags: ["Football", "Data Tools", "Decision Support"],
     status: "Deployed · in development",

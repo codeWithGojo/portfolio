@@ -1,5 +1,6 @@
 import { projects } from "../projects";
 import { servicePages, servicesHubMetadata } from "./service-pages";
+import { posts, postPath } from "./posts";
 
 export const siteOrigin = "https://imegu.world";
 const socialImage = "/social-preview.png";
@@ -33,6 +34,8 @@ export const pageMetadata = [
     description: service.summary,
     image: socialImage,
   })),
+  { path: "/writing", title: "Writing: Notes from the Builds | Favour Imegu", description: "Short posts from Favour Imegu on the hard calls behind his projects: ranking artists fairly, testing prediction models honestly and designing for offline failure.", image: socialImage },
+  ...posts.map((post) => ({ path: postPath(post.slug), title: clip(`${post.title} | Favour Imegu`, 70), description: clip(`${post.dek} ${post.body[0].paragraphs[0]}`), image: socialImage })),
   ...projects.map((project) => ({ path: `/work/${project.id}`, title: clip(`${project.title} | Favour Imegu`, 65), description: projectDescription(project), image: project.image || socialImage, imageWidth: project.imageWidth || 1200, imageHeight: project.imageHeight || 630 })),
 ];
 export function metadataFor(path: string) {
@@ -60,7 +63,8 @@ export function structuredDataFor(path: string) {
   if (servicePage) graph.push({ "@type": "Service", name: servicePage.eyebrow.split(" / ")[1], serviceType: servicePage.eyebrow.split(" / ")[1], description: servicePage.summary, provider: { "@id": personId }, areaServed: [{ "@type": "Country", name: "Nigeria" }, { "@type": "Place", name: "Worldwide, remotely" }], url: canonical, isPartOf: { "@id": websiteId } });
   if (page.path === "/") graph.push({ "@type": "ProfilePage", name: page.title, url: canonical, mainEntity: { "@id": personId } });
   else if (page.path === "/about") graph.push({ "@type": "AboutPage", name: page.title, description: page.description, url: canonical, mainEntity: { "@id": personId }, isPartOf: { "@id": websiteId } });
-  else if (page.path === "/work" || page.path === "/hobbies" || page.path === "/services") graph.push({ "@type": "CollectionPage", name: page.title, description: page.description, url: canonical, isPartOf: { "@id": websiteId } });
+  else if (page.path.startsWith("/writing/")) { const post = posts.find((item) => postPath(item.slug) === page.path); if (post) graph.push({ "@type": "BlogPosting", headline: post.title, description: post.dek, datePublished: post.date, url: canonical, author: { "@id": personId }, isPartOf: { "@id": websiteId } }); }
+  else if (page.path === "/work" || page.path === "/hobbies" || page.path === "/services" || page.path === "/writing") graph.push({ "@type": "CollectionPage", name: page.title, description: page.description, url: canonical, isPartOf: { "@id": websiteId } });
   else graph.push({ "@type": "WebPage", name: page.title, description: page.description, url: canonical, isPartOf: { "@id": websiteId } });
   if (page.path.startsWith("/work/")) graph.push({ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: siteOrigin }, { "@type": "ListItem", position: 2, name: "Work", item: `${siteOrigin}/work` }, { "@type": "ListItem", position: 3, name: page.title, item: canonical }] });
   if (page.path.startsWith("/services/")) graph.push({ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: siteOrigin }, { "@type": "ListItem", position: 2, name: "Services", item: `${siteOrigin}/services` }, { "@type": "ListItem", position: 3, name: page.title, item: canonical }] });

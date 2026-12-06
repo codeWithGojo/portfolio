@@ -1,4 +1,5 @@
 import { services } from "../content";
+import { HowIWork } from "../components/Craft";
 import { Button, Heading } from "../components/Shared";
 export default function Pricing() {
   return (
@@ -36,6 +37,7 @@ export default function Pricing() {
           </article>
         ))}
       </section>
+      <HowIWork compact />
       <section className="world-section compact" aria-labelledby="service-questions">
         <p className="world-label">A few useful answers</p>
         <h2 id="service-questions">Before we scope the work.</h2>

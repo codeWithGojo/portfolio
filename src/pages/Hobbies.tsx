@@ -7,6 +7,22 @@ import { ImageGallery } from "../components/ImageGallery";
 import { CharacterCard } from "../components/CharacterCard";
 import { arsenalMemories, characters, sakaGallery } from "../data/hobbies";
 import "../styles/interactive.css";
+import type { CSSProperties } from "react";
+
+/** Favour's top artists from his listening stats, 1 January – 15 November 2026, in the app's own units. */
+const topArtists: readonly (readonly [artist: string, score: number, pop: boolean])[] = [
+  ["Omah Lay", 1531, false],
+  ["EsDeeKid", 801, false],
+  ["Taylor Swift", 325, true],
+  ["Ariana Grande", 298.5, true],
+  ["The Weeknd", 236.3, true],
+  ["Adele", 232, true],
+  ["Shawn Mendes", 212, true],
+  ["Katy Perry", 203, true],
+  ["Justin Bieber", 138, true],
+  ["Rico Ace", 130.5, false],
+  ["Burna Boy", 129.5, false],
+];
 
 function FootballJournal() {
   return <section id="football" className="world-section football-journal" aria-labelledby="football-heading">
@@ -180,6 +196,25 @@ export default function Hobbies() {
             </article>
           ))}
         </div>
+        <section className="top-artists" aria-labelledby="top-artists-title">
+          <div className="top-artists-head">
+            <p className="world-label">My listening stats / 1 January – 15 November 2026</p>
+            <h3 id="top-artists-title">Omah Lay first.<br />Then a whole lot of pop.</h3>
+            <p>I’m really into pop. Seven of my top eleven artists this year are pop acts, sitting between the Afrobeats and the UK rap.</p>
+          </div>
+          <ol className="top-artists-list">
+            {topArtists.map(([artist, score, pop], i) => (
+              <li key={artist} style={{ "--share": `${(score / topArtists[0][1]) * 100}%`, "--delay": `${i * 60}ms` } as CSSProperties}>
+                <span className="top-rank">{String(i + 1).padStart(2, "0")}</span>
+                <a href={`https://open.spotify.com/search/${encodeURIComponent(artist)}`} target="_blank" rel="noreferrer" className="top-name" data-magnetic>
+                  {artist}{pop && <span className="top-tag">Pop</span>}
+                </a>
+                <span className="top-bar" aria-hidden="true"><span /></span>
+                <span className="top-score">{score.toLocaleString("en-GB")}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
         <div className="world-two-col music-lists">
           <div>
             <h3>Music became a project.</h3>

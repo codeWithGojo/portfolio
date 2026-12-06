@@ -223,3 +223,28 @@
   .demo-shot img, .world-project-image img { transition: none; }
   .demo-shot:hover img { object-position: top; }
 }
+
+/* ---------- Hobbies: top artists ---------- */
+.top-artists { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; margin: 72px 0; padding-top: 40px; border-top: 1px solid var(--line); }
+.top-artists-head h3 { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -.04em; margin: 10px 0 16px; }
+.top-artists-head > p:last-child { color: var(--muted); }
+.top-artists-list { margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.top-artists-list li { display: grid; grid-template-columns: 34px minmax(140px, 200px) minmax(0, 1fr) 64px; align-items: center; gap: 16px; min-height: 48px; border-bottom: 1px solid var(--line); }
+.top-rank { font: 600 12px/1 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--muted); font-variant-numeric: tabular-nums; }
+.top-artists-list li:first-child .top-rank { color: var(--accent); }
+.top-name { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 600 16px/1.2 'Space Grotesk', Arial, sans-serif; letter-spacing: -.01em; }
+.top-name:hover { color: var(--accent); }
+.top-tag { padding: 2px 7px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 999px; color: var(--accent); font: 600 10px/1.4 Inter, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.top-bar { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--text) 8%, transparent); overflow: hidden; }
+.top-bar span { display: block; width: var(--share); height: 100%; border-radius: inherit; background: var(--text); transform-origin: left; animation: top-grow 900ms var(--ease-out) both; animation-delay: var(--delay); }
+.top-artists-list li:first-child .top-bar span { background: var(--brand); }
+.top-artists-list li:hover .top-bar span { background: var(--accent); }
+.top-score { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 14px; }
+@keyframes top-grow { from { transform: scaleX(0); } }
+@supports (animation-timeline: view()) { .top-bar span { animation-delay: 0s; animation-timeline: view(); animation-range: entry 10% cover 35%; } }
+@media (max-width: 760px) {
+  .top-artists { grid-template-columns: 1fr; gap: 24px; margin: 48px 0; }
+  .top-artists-list li { grid-template-columns: 28px minmax(0, 1fr) 56px; grid-template-areas: "rank name score" ". bar bar"; row-gap: 0; padding: 8px 0 12px; }
+  .top-rank { grid-area: rank; } .top-name { grid-area: name; min-height: 36px; } .top-score { grid-area: score; } .top-bar { grid-area: bar; }
+}
+@media (prefers-reduced-motion: reduce) { .top-bar span { animation: none; } }

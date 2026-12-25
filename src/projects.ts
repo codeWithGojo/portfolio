@@ -1,3 +1,5 @@
+import { gradepath } from "./data/gradepath";
+
 export type Project = {
   id: string; title: string; tags: string[]; status: string; why: string;
   built: string; learned: string; challenge: string; outcome: string; tech: string[];
@@ -6,6 +8,20 @@ export type Project = {
   previewNote?: string; role: string; summary?: string;
   companion?: { title: string; description: string; href: string; github: string; image?: string };
   media?: ProjectMedia[];
+  flagship?: Flagship;
+};
+
+/** Extra depth for the one flagship project. Its presence is what turns on the gold treatment and the longer case study. */
+export type Flagship = {
+  icon: string;
+  category: string;
+  /** `image` names a pair of files: /media/<project id>/<image>-640.webp and -1280.webp. */
+  products: { name: string; audience: string; state: string; copy: string; image: string; alt: string; link?: { label: string; href: string } }[];
+  capabilities: { title: string; copy: string; source: { label: string; href: string } }[];
+  contributions: string[];
+  credit: string;
+  stack: { name: string; items: string[] }[];
+  screens: { image: string; alt: string; caption: string; phone?: boolean }[];
 };
 
 export type ProjectMedia =
@@ -17,6 +33,7 @@ export type ProjectCTA = { label: string; title: string; copy: string; action: s
 const quote = (service: string) => `/contact?service=${service}`;
 export function projectCTA(project: Project): ProjectCTA {
   switch (project.id) {
+    case "gradepath": return { label: "Running a school or training centre?", title: "Need one system your staff will trust?", copy: "Records, results, payments and approvals, built around how your institution already works.", action: "Discuss a school system", href: quote("custom-software") };
     case "wedding": return { label: "Planning an event?", title: "Need an invitation guests will actually use?", copy: "Event websites start with a landing page from ₦150,000: details, story, directions and an Add to Calendar button.", action: "Plan my event website", href: quote("website-development") };
     case "dev-boyz": return { label: "Running a small team or studio?", title: "Want a site that sends people to the right next step?", copy: "Company websites with services, team profiles and an enquiry flow, quoted to your scope.", action: "Discuss a company website", href: quote("website-development") };
     case "cantica": return { label: "Launching a brand?", title: "Need a storefront before you need a warehouse?", copy: "Product discovery, brand direction and a clear path to checkout for a small label.", action: "Discuss an online shop", href: quote("ecommerce-development") };
@@ -28,6 +45,7 @@ export function projectCTA(project: Project): ProjectCTA {
 
 export function projectKind(project: Project) {
   switch (project.id) {
+    case "gradepath": return "Flagship product · Dev Boyz";
     case "wedding": return "Commissioned family project";
     case "dev-boyz": return "Team project";
     case "firesafe": return "Academic team project";
@@ -37,6 +55,7 @@ export function projectKind(project: Project) {
 }
 
 export const projects: Project[] = [
+  gradepath,
   {
     id: "wedding",
     image: "/previews/wedding-2026-12-06.jpg",
@@ -272,6 +291,6 @@ export const projects: Project[] = [
 ];
 
 // Keep the featured work first without discarding the rest of the project archive.
-const projectOrder = ["afri-index", "terrascope", "expenseai", "wedding", "dev-boyz", "firesafe", "squadhub", "cantica", "afri-studio", "nairascope", "fpl", "predictarena"];
+const projectOrder = ["gradepath", "afri-index", "terrascope", "expenseai", "wedding", "dev-boyz", "firesafe", "squadhub", "cantica", "afri-studio", "nairascope", "fpl", "predictarena"];
 projects.sort((a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id));
 export const featuredProjects = projects.slice(0, 3);

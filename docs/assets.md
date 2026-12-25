@@ -30,6 +30,16 @@ The full-size original project screenshots remain available to open from case st
 | `/previews/terra-2026-11-09.jpg` | `/media/terra-2026-11-09-480.webp` (480×330, 20 KiB), `/media/terra-2026-11-09-960.webp` (960×659, 61 KiB), `/media/terra-2026-11-09-1348.webp` (1348×926, 102 KiB) |
 | `/previews/wedding-2026-11-09.jpg` | `/media/wedding-2026-11-09-480.webp` (480×330, 26 KiB), `/media/wedding-2026-11-09-960.webp` (960×659, 66 KiB), `/media/wedding-2026-11-09-1348.webp` (1348×926, 103 KiB) |
 
+## GradePath
+
+- `/previews/gradepath-2026-12-25.jpg` and `/media/gradepath-2026-12-25-{480,960,1348}.webp`: the live student site, captured 25 December 2026.
+- `/media/gradepath/student`, `parent` and `jamb`: the live site's public demo dashboards and JAMB mock page, same date.
+- `/media/gradepath/school-box`, `results` and `exam-phone`: from `docs/screenshots/school-box/after/` in the GRADE-PATH repository.
+- `/media/gradepath/super-admin`: captured by GradePath's own `scripts/e2e-super-admin.mjs` against a throwaway in-memory database.
+- `/media/gradepath/icon.svg`: the official app icon, copied unchanged from `brand/app-icon.svg`.
+
+Every person, school and score shown is sample data.
+
 ## Typefaces
 
 The site includes the Latin upright weight-axis WOFF2 files from [Fontsource Inter Variable 5.3.0](https://www.npmjs.com/package/@fontsource-variable/inter/v/5.3.0) and [Fontsource Space Grotesk Variable 5.3.0](https://www.npmjs.com/package/@fontsource-variable/space-grotesk/v/5.3.0). Both are under the SIL Open Font License 1.1. The license texts accompany the distributed font files in `public/fonts`.

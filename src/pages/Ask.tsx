@@ -18,7 +18,7 @@ const topics: Topic[] = [
   { question: 'How does he work?', match: /work style|work ethic|how does (he|favour) work|collaborat|teamwork/i,
     text: 'Favour describes learning to recognise people’s strengths, delegate responsibilities and work under pressure. He prefers applying what he knows to a practical problem and learning from the build.', href: '/about', label: 'Read about his approach' },
   { question: 'Which projects should I explore?', match: /(?:best|featured|favourite|favorite|top|his|explore|personal) projects|which projects|what has he built/i,
-    text: 'For a personal project, try TerraScope, his world encyclopedia. For commissioned work, explore the invitation he built for his aunt’s wedding. It brings the couple’s story, programme and venue directions together for guests.', href: '/work', label: 'Browse the projects' },
+    text: 'Start with GradePath, his flagship: a student site, an exam server for schools and the admin app behind them. For a personal project, try TerraScope, his world encyclopedia. For commissioned work, explore the invitation he built for his aunt’s wedding. It brings the couple’s story, programme and venue directions together for guests.', href: '/work', label: 'Browse the projects' },
   { question: 'Does he take client work?', match: /client work|commission|hire|available for|contact|offer.*services/i,
     text: 'Yes. Favour invites enquiries for landing pages, business websites and custom systems. Send him what you need and your timeline so he can confirm availability and scope.', href: '/contact', label: 'Discuss a project' },
   { question: 'How much does a website cost?', match: /pric|cost|charge|\brates?\b|naira|quote|how much/i,

@@ -55,6 +55,9 @@ Fonts are loaded from Google Fonts in the HTML document. Audit missing-glyph fal
 - Existing dust filter and Starboy Easter egg remain. The former Arsenal red/trophy atmospheric background was intentionally replaced at the user's request with two licensed player photographs.
 - Prefer transform/opacity; suspend decorative motion when off-screen; honor `prefers-reduced-motion`.
 
+## Flagship treatment
+GradePath is the one flagship project. Setting `flagship` on a project turns on the gold rim and plaque in the orbit, the gold hairline in the project library and the longer case study (`src/components/FlagshipCase.tsx`, `src/styles/flagship.css`). Keep it to a single project: `tests/design-regression.test.mjs` checks this. Gold is for the rim, plaque, product states and focus rings; red stays the action colour. GradePath's own logo is never recoloured, outlined or given a shadow.
+
 ## Components and accessibility
 Ensure visible keyboard focus, semantic details/summary for stories, accessible links and buttons, meaningful alt text, no duplicate interactive paths, and a comfortable touch target. The contact form must continue producing a reviewed WhatsApp/mailto message, not falsely pretend to send it automatically. Resize imagery without crop destroying the point of the photo.
 
@@ -66,7 +69,7 @@ Ensure visible keyboard focus, semantic details/summary for stories, accessible 
 5. **Harden / optimize / polish** test all navigation, deep links, keyboard, reduced motion, images and platform fallback.
 
 ## Test matrix
-360px and 390px mobile, tablet and 1440px desktop. Verify Home, About, Work filters, 12 case studies, Hobbies interactions, Pricing, Contact and theme toggle. There should be no horizontal overflow, broken images, awkward font wraps or missing focus indicators.
+360px and 390px mobile, tablet and 1440px desktop. Verify Home, About, Work filters, 13 case studies, Hobbies interactions, Pricing, Contact and theme toggle. There should be no horizontal overflow, broken images, awkward font wraps or missing focus indicators.
 
 ## Media licensing backlog
 Official embed links cover the selected music releases, but confirm that the provider embeds display the intended releases and actual artwork. The Arsenal opening uses licensed July 2025 photographs of Bukayo Saka and Myles Lewis-Skelly, each credited to Chensiyuan under CC BY-SA 4.0; exact photos from the separately named Arsenal matches still need rights verification. Anime character art requires approved sources. Enhance personal photos only from the original assets with a documented edit and preserve source images.

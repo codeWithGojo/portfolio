@@ -3,6 +3,7 @@ import { projects } from "../projects";
 import { Heading, Card, shortName } from "../components/Shared";
 import ProjectOrbit from "../components/ProjectOrbit";
 import { demos } from "../data/demos";
+const saas = ["gradepath", "predictarena"];
 export default function Work() {
   const [filter, setFilter] = useState("All Projects");
   const [query, setQuery] = useState("");
@@ -11,8 +12,8 @@ export default function Work() {
     (p) =>
       (filter === "All Projects" ||
         (filter === "SaaS"
-          ? p.id === "predictarena"
-          : p.id !== "predictarena")) &&
+          ? saas.includes(p.id)
+          : !saas.includes(p.id))) &&
       `${p.title} ${p.tech.join(" ")}`
         .toLowerCase()
         .includes(query.toLowerCase()),
@@ -57,8 +58,8 @@ export default function Work() {
         </div>
         {filter === "SaaS" && (
           <p className="world-note">
-            PredictArena’s subscription features are in development. This
-            category describes its product direction, not a completed paid
+            GradePath’s and PredictArena’s paid plans aren’t open yet. This
+            category describes their product direction, not a completed paid
             service.
           </p>
         )}

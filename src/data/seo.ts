@@ -7,7 +7,7 @@ const socialImage = "/social-preview.png";
 const descriptions: Record<string, string> = {
   "/": "Favour Imegu is a Nigerian web and software developer building thoughtful websites, web apps and business systems. Explore real projects or discuss what you need.",
   "/about": "Meet Favour Imegu: a software developer from Ibadan, educated at Bowen University, learning through real web, mobile and business software projects with Dev Boyz.",
-  "/work": "Explore Favour Imegu’s software projects and case studies: Afri Index, TerraScope, FireSafe, business dashboards, mobile tools and websites.",
+  "/work": "Explore Favour Imegu’s software projects and case studies: GradePath, Afri Index, TerraScope, FireSafe, business dashboards, mobile tools and websites.",
   "/hobbies": "Arsenal, anime, music and competitive gaming: personal stories and interests beyond the software projects of Favour Imegu.",
   "/pricing": "Compare Favour Imegu’s web development services. Landing pages start at ₦150,000; business websites, online shops and custom systems are quoted to scope.",
   "/contact": "Contact Favour Imegu about a website, e-commerce project, web app or custom business system. Share your idea or start with WhatsApp.",

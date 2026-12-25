@@ -68,7 +68,8 @@
   background: radial-gradient(closest-side, color-mix(in srgb, var(--text) 16%, transparent), transparent); filter: blur(6px);
 }
 .orbit-ring {
-  --orbit-radius: 470px; position: absolute; inset: 28px 0 auto; height: calc(var(--orbit-card) * 1.1);
+  /* Circumference = every card plus a 12% gap, so spacing holds at any card size or project count. */
+  --orbit-radius: calc(var(--orbit-card) * var(--orbit-count) * 1.12 / 6.2832); position: absolute; inset: 28px 0 auto; height: calc(var(--orbit-card) * 1.1);
   margin: 0; padding: 0; list-style: none; transform-style: preserve-3d;
   transform: translateZ(calc(var(--orbit-radius) * -1));
 }

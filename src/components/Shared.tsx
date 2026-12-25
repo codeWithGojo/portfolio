@@ -63,7 +63,7 @@ export function Card({ project: p, featured = false }: { project: Project; featu
     : "world-project-image";
 
   return (
-    <article className="world-project" id={p.id}>
+    <article className={p.flagship ? "world-project world-project--flagship" : "world-project"} id={p.id}>
       <a ref={imageLink} href={`/work/${p.id}`} className={imageClassName} data-tilt>
         {p.image ? (
           <>
@@ -92,7 +92,7 @@ export function Card({ project: p, featured = false }: { project: Project; featu
       </a>
       <div className="project-meta">
         <span>{p.tags[0]}</span>
-        <span>{p.status}</span>
+        {p.flagship ? <span className="flagship-mark">Flagship</span> : <span>{p.status}</span>}
       </div>
       <h3>
         <a href={`/work/${p.id}`}>{shortName(p)}</a>

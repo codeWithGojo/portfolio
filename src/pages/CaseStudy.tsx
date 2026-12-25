@@ -2,7 +2,9 @@ import ResponsiveImage from "../components/ResponsiveImage";
 import { projectKind, type Project } from "../projects";
 import { Button, Heading, shortName } from "../components/Shared";
 import { MediaBoard, ProjectCTA } from "../components/Craft";
+import FlagshipCase from "../components/FlagshipCase";
 export default function CaseStudy({ project: p }: { project: Project }) {
+  if (p.flagship) return <><FlagshipCase project={p} flagship={p.flagship} /><ProjectCTA project={p} /></>;
   const afri = p.id === "afri-index";
   const wedding = p.id === "wedding";
   const relatedService = p.id === "cantica" ? "ecommerce-development" : ["wedding", "dev-boyz"].includes(p.id) ? "website-development" : ["expenseai", "nairascope"].includes(p.id) ? "erp-inventory" : ["afri-index", "terrascope", "predictarena"].includes(p.id) ? "custom-software" : undefined;

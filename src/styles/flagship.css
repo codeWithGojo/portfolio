@@ -1,0 +1,125 @@
+/* The flagship treatment: one project only. Gold is a rim, a plaque and hairlines; surfaces and text stay on the site's own tokens.
+   The hue comes from GradePath's school-bus amber (#F2B544), taken down to a metal. */
+:root {
+  --gold: #7c5a12; /* text and focus on light: 5.9:1 on --bg */
+  --gold-line: #b98f35;
+  --gold-metal: linear-gradient(135deg, #7d5b1c 0%, #c79b41 20%, #efd79a 36%, #c39539 52%, #86621f 74%, #d5ae58 100%);
+  --gold-glow: rgb(178 130 38 / .34);
+}
+:root[data-theme=dark] { --gold: #e9c26c; --gold-line: #9d7a30; --gold-glow: rgb(226 172 66 / .26); }
+
+.flagship-mark {
+  display: inline-flex; align-items: center; flex: none; padding: 4px 8px; border-radius: 3px;
+  background: linear-gradient(100deg, #cda24a, #efd79a 45%, #d0a54c); color: #2b1e05; box-shadow: inset 0 0 0 1px rgb(92 64 12 / .4);
+  font: 700 10px/1 Inter, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+}
+
+/* ---------- On the ring ---------- */
+.orbit-ring > li[data-flagship] {
+  /* Forward of the ring rather than scaled up in place, so perspective does the enlarging. The script eases --lift with the angle. */
+  transform: rotateY(calc(var(--i) * var(--orbit-step))) translateZ(calc(var(--orbit-radius) + var(--orbit-card) * .16 * var(--lift, 1)));
+}
+[data-flagship] .orbit-card { outline-color: var(--gold); }
+[data-flagship] .orbit-float { position: relative; }
+[data-flagship] .orbit-float::before {
+  /* Light falling on the wall behind the card. */
+  content: ""; position: absolute; inset: -14% -12% 2%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, var(--gold-glow), transparent); transition: opacity 320ms ease; opacity: .8;
+}
+[data-flagship] .orbit-shot {
+  position: relative; padding: 4px; border: 0; border-radius: 11px; background: var(--gold-metal);
+  box-shadow: 0 0 0 1px rgb(78 54 10 / .5), 0 20px 34px -20px rgb(0 0 0 / .6), 0 14px 30px -18px var(--gold-glow);
+}
+.orbit-sheen {
+  position: absolute; inset: 0 25%; pointer-events: none; will-change: transform;
+  background: linear-gradient(100deg, transparent, rgb(255 251 236 / .9) 50%, transparent);
+}
+[data-flagship] .orbit-shot img { position: relative; border-radius: 7px; box-shadow: 0 0 0 1px rgb(60 41 6 / .55); }
+[data-flagship] .orbit-meta { justify-content: flex-start; align-items: center; gap: 8px; }
+[data-flagship] .orbit-meta strong { font-size: 17px; font-weight: 700; letter-spacing: -.025em; }
+[data-flagship] .orbit-meta .flagship-mark { margin-left: auto; }
+.orbit-icon { flex: none; width: 26px; height: 26px; }
+[data-flagship] .orbit-card:hover .orbit-shot, [data-flagship] .orbit-card:focus-visible .orbit-shot {
+  box-shadow: 0 0 0 1px rgb(78 54 10 / .5), 0 26px 40px -20px rgb(0 0 0 / .65), 0 18px 44px -14px var(--gold-glow);
+}
+[data-flagship] .orbit-card:hover .orbit-float::before, [data-flagship] .orbit-card:focus-visible .orbit-float::before { opacity: 1; }
+
+/* ---------- In the project library ---------- */
+.world-project--flagship .world-project-image { border-color: var(--gold-line); box-shadow: 0 0 0 1px var(--gold-line); }
+.world-project--flagship .project-meta { align-items: center; }
+
+/* ---------- Case study ---------- */
+.flagship-head { max-width: 980px; padding: 56px 0 44px; }
+.flagship-id { display: flex; align-items: center; gap: 16px; }
+.flagship-id img { width: 64px; height: 64px; }
+.flagship-category { margin: 9px 0 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.flagship-head h1 { margin: 26px 0 22px; font-size: clamp(52px, 10vw, 132px); line-height: .95; letter-spacing: -.06em; }
+.flagship-head .world-lead { max-width: 720px; margin-bottom: 30px; }
+.flagship-case h2 { max-width: 16ch; margin: 0 0 36px; font-size: clamp(30px, 4.2vw, 54px); line-height: 1.05; letter-spacing: -.045em; text-wrap: balance; }
+.flagship-case h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.2; letter-spacing: -.03em; }
+.flagship-case .world-section { border-top: 1px solid var(--line); }
+.flagship-case .case-facts { margin: 44px 0; border: 0; padding: 0; }
+.flagship-frame { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-deep); transition: border-color 220ms ease; }
+.flagship-frame:hover { border-color: var(--gold-line); }
+.flagship-case a:focus-visible { outline-color: var(--gold); }
+.flagship-frame img { display: block; width: 100%; height: auto; border: 0; }
+.flagship-frame--metal { padding: 5px; border: 0; border-radius: 12px; background: var(--gold-metal); box-shadow: 0 0 0 1px rgb(78 54 10 / .5), 0 40px 80px -48px var(--gold-glow); }
+.flagship-frame--metal img { border-radius: 8px; }
+.flagship-hero { margin-top: 0; }
+
+.flagship-overview { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; }
+.flagship-overview h2 { margin: 0; }
+.flagship-overview p { font-size: 18px; line-height: 1.7; }
+.flagship-overview p:last-child { margin-bottom: 0; }
+
+.flagship-products { display: grid; grid-template-columns: 1fr 1fr; gap: 64px 40px; }
+.flagship-products article:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
+.flagship-products article:not(:first-child) > div { margin-top: 22px; }
+.flagship-products p { margin-bottom: 14px; }
+.flagship-products .flagship-audience { color: var(--muted); font-size: 14px; }
+.flagship-products .flagship-state { color: var(--gold); font-size: 14px; font-weight: 600; line-height: 1.5; }
+
+.flagship-capabilities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 40px; margin: 0; padding: 0; list-style: none; }
+.flagship-capabilities p { margin-bottom: 10px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+
+.flagship-lessons, .flagship-work { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.flagship-lessons h2, .flagship-stack h2 { margin-bottom: 18px; font-size: clamp(24px, 2.6vw, 32px); }
+.flagship-lessons p { margin: 0; font-size: 17px; line-height: 1.7; }
+.flagship-work { grid-template-columns: 1.4fr 1fr; }
+.flagship-work ul { margin: 0 0 24px; padding: 0; list-style: none; }
+.flagship-work li { padding: 16px 0; border-bottom: 1px solid var(--line); line-height: 1.6; }
+.flagship-work li:first-child { padding-top: 0; }
+.flagship-stack dl { margin: 0; }
+.flagship-stack dt { color: var(--muted); font-size: 14px; }
+.flagship-stack .tech-tags { margin: 10px 0 26px; }
+
+.flagship-note { max-width: 62ch; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.flagship-screens { display: grid; grid-template-columns: 1fr 1fr 230px; grid-template-areas: "a a b" "c d b"; gap: 30px 26px; align-items: start; margin-bottom: 30px; }
+.flagship-screens figure { margin: 0; }
+.flagship-screens figure:nth-child(1) { grid-area: a; }
+.flagship-screens figure:nth-child(2) { grid-area: b; }
+.flagship-screens figure:nth-child(3) { grid-area: c; }
+.flagship-screens figure:nth-child(4) { grid-area: d; }
+.flagship-screens figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 1000px) {
+  .flagship-capabilities { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  [data-flagship] .orbit-shot { padding: 3px; }
+  [data-flagship] .orbit-meta { gap: 6px; }
+  [data-flagship] .orbit-meta strong { font-size: 14px; }
+  [data-flagship] .orbit-meta .flagship-mark { padding: 4px 6px; font-size: 9.5px; letter-spacing: .05em; }
+  .orbit-icon { display: none; } /* 150px cards have room for the name and the plaque; the logo is in the screenshot */
+  .flagship-head { padding: 34px 0 30px; }
+  .flagship-id img { width: 52px; height: 52px; }
+  .flagship-overview, .flagship-lessons, .flagship-work, .flagship-products, .flagship-products article:first-child, .flagship-capabilities { grid-template-columns: minmax(0, 1fr); }
+  .flagship-overview, .flagship-products article:first-child { gap: 22px; }
+  .flagship-lessons, .flagship-work, .flagship-products { gap: 44px; }
+  .flagship-capabilities { gap: 30px; }
+  .flagship-overview p { font-size: 16px; }
+  .flagship-case h2 { margin-bottom: 26px; }
+  .flagship-frame--metal { padding: 3px; border-radius: 9px; }
+  .flagship-screens { grid-template-columns: 1fr 1fr; grid-template-areas: "a a" "c c" "d d" "b b"; }
+  .flagship-screens figure:nth-child(2) { max-width: 240px; }
+}
